@@ -1,0 +1,17 @@
+# Home Assistant uses hostNetwork, so it is reachable directly at http://<raspberrypi2 IP>:8123.
+# This ClusterIP service is for in-cluster access (e.g. a future Traefik ingress).
+# Not a LoadBalancer: k3s ServiceLB would bind port 8123 on the nodes and clash with hostNetwork.
+apiVersion: v1
+kind: Service
+metadata:
+  name: homeassistant
+  labels:
+    app: homeassistant
+spec:
+  type: ClusterIP
+  selector:
+    app: homeassistant
+  ports:
+    - name: http
+      port: 8123
+      targetPort: 8123
